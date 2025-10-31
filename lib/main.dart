@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'components.dart';
 
+import 'theme.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -15,8 +17,14 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: MaterialTheme.lightScheme(),
+        useMaterial3: true,
       ),
+      darkTheme: ThemeData(
+        colorScheme: MaterialTheme.darkScheme(),
+        useMaterial3: true,
+      ),
+
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -56,37 +64,37 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
 
       drawer: Drawer(
-       child: SafeArea(
-         child: ListView(
-           padding: EdgeInsets.zero,
-           children: [
-             DrawerHeader(
-               decoration: BoxDecoration(
-                 color: Theme.of(context).colorScheme.primaryContainer,
-               ),
-               child: Align(
-                 alignment: Alignment.bottomLeft,
-                 child: Text(
-                   'Menu',
-                   style: Theme.of(context).textTheme.headlineSmall,
-                 ),
-               ),
-             ),
-             ListTile(
-               leading: const Icon(Icons.pages),
-               title: const Text('Componentes'),
-               onTap: () {
-                 Navigator.pop(context); // fecha o drawer
-                 Navigator.push(
-                   context,
-                   MaterialPageRoute(builder: (_) => const ComponentsPage()),
-                 );
-               },
-             ),
-           ],
-         ),
-       ),
-     ),
+        child: SafeArea(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              DrawerHeader(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                ),
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Text(
+                    'Menu',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.pages),
+                title: const Text('Componentes'),
+                onTap: () {
+                  Navigator.pop(context); // fecha o drawer
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ComponentsPage()),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
